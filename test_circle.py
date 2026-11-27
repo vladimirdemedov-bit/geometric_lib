@@ -20,6 +20,10 @@ class CircleTestCase(unittest.TestCase):
         res = area(10**6)
         self.assertAlmostEqual(res, 3141592653589.79323, places=3)
 
+    def test_area_string(self):
+        with self.assertRaises(TypeError):
+            area("abc")
+
     @unittest.expectedFailure
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -45,3 +49,7 @@ class CircleTestCase(unittest.TestCase):
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
             perimeter(-5)
+
+    def test_perimeter_string(self):
+        with self.assertRaises(TypeError):
+            perimeter("abc")

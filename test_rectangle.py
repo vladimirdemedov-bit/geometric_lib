@@ -23,6 +23,11 @@ class RectangleTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             area(-5, 4)
 
+    @unittest.expectedFailure
+    def test_area_string(self):
+        res = area("abc", 3)
+        self.assertIsInstance(res, (int, float))
+
     def test_perimeter(self):
         res = perimeter(5, 3)
         self.assertEqual(res, 16)
@@ -39,3 +44,7 @@ class RectangleTestCase(unittest.TestCase):
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
             perimeter(-3, 4, 5)
+
+    def test_perimeter_string(self):
+        with self.assertRaises(TypeError):
+            perimeter("abc", 3)

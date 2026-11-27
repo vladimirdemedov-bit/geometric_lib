@@ -27,6 +27,10 @@ class TriangleTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             area(-5, 4)
 
+    def test_area_string(self):
+        with self.assertRaises(TypeError):
+            area("abc", 4)
+
     def test_perimeter(self):
         res = perimeter(3, 4, 5)
         self.assertEqual(res, 12)
@@ -47,3 +51,7 @@ class TriangleTestCase(unittest.TestCase):
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
             perimeter(-3, 4, 5)
+
+    def test_perimeter_string(self):
+        with self.assertRaises(TypeError):
+            perimeter("abc", 4, 5)

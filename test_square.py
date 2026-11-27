@@ -19,6 +19,11 @@ class SquareTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             area(-4)
 
+    def test_area_string(self):
+        with self.assertRaises(TypeError):
+            area("abc")
+
+
     def test_perimeter(self):
         res = perimeter(4)
         self.assertEqual(res, 16)
@@ -35,3 +40,8 @@ class SquareTestCase(unittest.TestCase):
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
             perimeter(-4)
+
+    @unittest.expectedFailure
+    def test_perimeter_string(self):
+        res = perimeter("abc")
+        self.assertIsInstance(res, (int, float))
